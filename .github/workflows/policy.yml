@@ -1,0 +1,24 @@
+name: Terraform policies
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policies:
+    name: Check the policies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Format, the Libre DevOps standard, provider schemas, and tests that have to prove every policy.
+      # No plan is judged here: that takes HCP Terraform, with policies/ in a policy set.
+      - name: Terraform policies
+        uses: libre-devops/terraform-azure/policy@ff5486222197655c028c9398ac763d4ae592d8ca # v1.1.0

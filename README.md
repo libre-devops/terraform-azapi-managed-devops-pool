@@ -134,3 +134,19 @@ No modules.
 | <a name="output_devops_pool_name"></a> [devops\_pool\_name](#output\_devops\_pool\_name) | The name of the Managed DevOps Pool. |
 | <a name="output_devops_pool_tags"></a> [devops\_pool\_tags](#output\_devops\_pool\_tags) | The tags of the Managed DevOps Pool. |
 | <a name="output_resource"></a> [resource](#output\_resource) | This is the full output for the Managed DevOps Pool. |
+
+## Terraform policy
+
+[`policies`](./policies) holds a [Terraform policy](https://developer.hashicorp.com/terraform/policy) for
+the resource this module manages. In an HCP Terraform or Terraform Enterprise policy set it checks every
+plan, whichever module or resource block a resource comes from.
+
+| Policy | Resource | What it asks for |
+|--------|----------|------------------|
+| `managed_devops_pool_stateless_agents` | `azapi_resource` | Set `agentProfile.kind` to Stateless in `body`, so that every job gets a fresh agent and nothing that one job leaves behind reaches the next. In the Libre DevOps module this is `agent_profile_kind`. Ignore this for a pool whose jobs have to share an agent. |
+
+It warns and never stops a run, and the module works the same without it. To use it, copy the folder
+into the repository behind your policy set, and raise `enforcement_level` if it should stop a run. It
+needs Terraform 1.17 or later. The
+[Terraform policy standards](https://libredevops.org/docs/documents/terraform-policy-standards) say how
+it is written.
